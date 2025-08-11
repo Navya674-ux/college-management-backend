@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #message {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>College Management System</h1>
+<form id="studentForm">
+  <input type="text" id="name" placeholder="Student Name" required />
+  <input type="email" id="email" placeholder="Email" required />
+  <input type="password" id="password" placeholder="Password" required />
+  <input type="number" id="marks" placeholder="Marks" required />
+  <select id="course" required>
+    <option value="">Select Course</option>
+    <option value="B.Tech">B.Tech</option>
+    <option value="B.Sc">B.Sc</option>
+    <option value="B.Com">B.Com</option>
+  </select>
+  <select id="feesPaid" required>
+    <option value="">Fees Paid?</option>
+    <option value="true">Yes</option>
+    <option value="false">No</option>
+  </select>
+  <button type="submit">Add Student</button>
+</form>
+
+<div id="message"></div>
+
+<script>
+document.getElementById('studentForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const studentData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+        marks: parseInt(document.getElementById('marks').value),
+        course: document.getElementById('course').value,
+        feesPaid: document.getElementById('feesPaid').value === "true"
+    };
+
+    try {
+        const res = await fetch('http://localhost:3000/students', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(studentData)
+        });
+
+        if (res.ok) {
+            document.getElementById('message').innerText = "✅ Student added successfully!";
+            document.getElementById('studentForm').reset();
+        } else {
+            document.getElementById('message').innerText = "❌ Failed to add student.";
+        }
+    } catch (err) {
+        document.getElementById('message').innerText = "⚠️ Error connecting to server.";
+    }
+});
+</script>
+
+</body>
+</html>
